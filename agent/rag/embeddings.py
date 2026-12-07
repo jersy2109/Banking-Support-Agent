@@ -2,6 +2,7 @@
 
 import ollama
 
+from .. import timing
 from . import config
 
 # nomic-embed-text is trained with task prefixes; other models (e.g. bge-m3) use none.
@@ -37,5 +38,7 @@ def embed_documents(texts, batch_size=16):
 def embed_query(text):
     """Embed a user question."""
     _, query_prefix = _prefixes()
-    response = _get_client().embed(model=config.EMBED_MODEL, input=[query_prefix + text])
+    with timing.timed("embed query") as entry:
+        response = _get_client().embed(model=config.EMBED_MODEL, input=[query_prefix + text])
+        entry["load_s"] = round((getattr(response, "load_duration", 0) or 0) / 1e9, 2)
     return list(response["embeddings"][0])

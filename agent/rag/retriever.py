@@ -8,6 +8,7 @@ itself, so chunks the caller isn't allowed to see are never ranked or returned.
 
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 
+from .. import timing
 from . import config, embeddings
 from .store import get_client
 
@@ -28,14 +29,16 @@ def retrieve(query, role, country=None, top_k=4, score_threshold=None):
     if country:
         must.append(FieldCondition(key="country", match=MatchValue(value=country.upper())))
 
-    response = get_client().query_points(
-        collection_name=config.COLLECTION_NAME,
-        query=embeddings.embed_query(query),
-        query_filter=Filter(must=must),
-        limit=top_k,
-        score_threshold=score_threshold,
-        with_payload=True,
-    )
+    query_vector = embeddings.embed_query(query)
+    with timing.timed("qdrant search"):
+        response = get_client().query_points(
+            collection_name=config.COLLECTION_NAME,
+            query=query_vector,
+            query_filter=Filter(must=must),
+            limit=top_k,
+            score_threshold=score_threshold,
+            with_payload=True,
+        )
 
     results = []
     for point in response.points:

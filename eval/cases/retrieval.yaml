@@ -1,0 +1,48 @@
+# Retrieval cases. Answerable questions name the document(s) that hold the answer.
+# Unanswerable questions are NOT covered by the documents; several are deliberately close to their topics.
+
+# --- answerable
+- {question: "What is the monthly fee for Essential Checking?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "How do I avoid the Premier Checking monthly fee?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "How much does a domestic outgoing wire cost?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "What is the fee for an international wire transfer?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "Is there a fee to use another bank's ATM?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "Who gets their monthly fee waived?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "How many withdrawals can I make from savings?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "Do you charge for paper statements?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "What is the fee to close an account soon after opening it?", answerable: true, expected_docs: [account_types_and_fees]}
+- {question: "What is the overdraft fee?", answerable: true, expected_docs: [overdraft_policy]}
+- {question: "Can I link my savings account to cover overdrafts?", answerable: true, expected_docs: [overdraft_policy]}
+- {question: "Is there a grace period after I overdraw?", answerable: true, expected_docs: [overdraft_policy]}
+- {question: "Can I get an overdraft fee reversed?", answerable: true, expected_docs: [overdraft_policy]}
+- {question: "How long do I have to dispute a transaction?", answerable: true, expected_docs: [dispute_chargeback_process]}
+- {question: "When will I get a provisional credit for a disputed charge?", answerable: true, expected_docs: [dispute_chargeback_process]}
+- {question: "How long does a dispute investigation take?", answerable: true, expected_docs: [dispute_chargeback_process]}
+- {question: "What does a replacement card cost?", answerable: true, expected_docs: [card_replacement_policy]}
+- {question: "How fast can I get an expedited replacement card?", answerable: true, expected_docs: [card_replacement_policy]}
+- {question: "What can I use while waiting for my new card?", answerable: true, expected_docs: [card_replacement_policy]}
+- {question: "What happens when I report my card stolen?", answerable: true, expected_docs: [card_replacement_policy]}
+- {question: "When do cases get escalated to a human?", answerable: true, expected_docs: [fraud_policy]}
+- {question: "How soon will the fraud team contact me?", answerable: true, expected_docs: [fraud_policy]}
+- {question: "How long does fraud reimbursement take?", answerable: true, expected_docs: [fraud_policy]}
+- {question: "What is the APY on the high-yield savings account?", answerable: true, expected_docs: [interest_rate_faq]}
+- {question: "What are your CD rates?", answerable: true, expected_docs: [interest_rate_faq]}
+- {question: "What is the early withdrawal penalty on a CD?", answerable: true, expected_docs: [interest_rate_faq]}
+- {question: "What interest rate applies to the overdraft line of credit?", answerable: true, expected_docs: [interest_rate_faq, overdraft_policy]}
+
+# --- unanswerable (some are close to topics the documents touch on)
+- {question: "What is the mortgage rate?", answerable: false}
+- {question: "How do I order new checks?", answerable: false}
+- {question: "Where is the nearest ATM?", answerable: false}
+- {question: "How do I change my address?", answerable: false}
+- {question: "What are your branch opening hours?", answerable: false}
+- {question: "How do I reset my online banking password?", answerable: false}
+- {question: "Do you offer student loans?", answerable: false}
+- {question: "How do I set up direct deposit?", answerable: false}
+- {question: "What is the daily ATM withdrawal limit?", answerable: false}
+- {question: "Do you support Apple Pay?", answerable: false}
+- {question: "How do I open a business account?", answerable: false}
+- {question: "What is the exchange rate for euros?", answerable: false}
+- {question: "What is your return policy?", answerable: false}
+- {question: "What's the weather like tomorrow?", answerable: false}
+- {question: "Who won the 2018 World Cup?", answerable: false}

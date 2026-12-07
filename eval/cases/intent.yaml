@@ -1,0 +1,101 @@
+# Intent classification cases: what the model should pick for a message on its own.
+# Each message has the intent a careful person would choose.
+
+# --- policy_question: how the bank works, not about the customer's own data
+- {message: "What is the fee for an international wire transfer?", expected: policy_question}
+- {message: "How long does a replacement card take to arrive?", expected: policy_question}
+- {message: "Is there a monthly fee on Premier Checking?", expected: policy_question}
+- {message: "What happens if I overdraw my account?", expected: policy_question}
+- {message: "How many days do I have to dispute a charge?", expected: policy_question}
+- {message: "What interest rate does the high-yield savings account pay?", expected: policy_question}
+- {message: "What is your fraud policy?", expected: policy_question}
+- {message: "Would the bank ever ask me to move my money to a safe account?", expected: policy_question}
+- {message: "What is the penalty for withdrawing from a CD early?", expected: policy_question}
+- {message: "How do I get an overdraft fee refunded?", expected: policy_question}
+- {message: "What is the fee for closing an account?", expected: policy_question}
+- {message: "How do I reset my online banking password?", expected: policy_question}
+- {message: "What is a balance transfer fee?", expected: policy_question}
+- {message: "What are your branch opening hours?", expected: policy_question}
+
+# --- check_balance
+- {message: "How much money do I have?", expected: check_balance}
+- {message: "What's my balance?", expected: check_balance}
+- {message: "What is the balance on my savings account?", expected: check_balance}
+- {message: "Can you tell me how much is in my checking account?", expected: check_balance}
+- {message: "Balance please", expected: check_balance}
+- {message: "How much do I have left in my account?", expected: check_balance}
+- {message: "I'd like to know my balance", expected: check_balance}
+
+# --- recent_transactions ("movements" is a common way to say transactions)
+- {message: "Show me my last 5 purchases", expected: recent_transactions}
+- {message: "What did I spend on groceries this month?", expected: recent_transactions}
+- {message: "Can I see my recent transactions?", expected: recent_transactions}
+- {message: "What were my last movements?", expected: recent_transactions}
+- {message: "Show me my account activity from the past 30 days", expected: recent_transactions}
+- {message: "List my latest payments", expected: recent_transactions}
+- {message: "I want to access my transactions", expected: recent_transactions}
+- {message: "Did my paycheck deposit arrive?", expected: recent_transactions}
+
+# --- freeze_card (a lost or stolen card is a freeze request, not a fraud escalation)
+- {message: "Freeze my debit card", expected: freeze_card}
+- {message: "I lost my card, please block it", expected: freeze_card}
+- {message: "Please lock my card", expected: freeze_card}
+- {message: "My card was stolen, can you block it?", expected: freeze_card}
+- {message: "Block my card ending 3344", expected: freeze_card}
+- {message: "I need to freeze my card right now", expected: freeze_card}
+
+# --- open_dispute (reporting a charge is a dispute, not fraud)
+- {message: "I was charged twice at ShopHaven", expected: open_dispute}
+- {message: "I want to dispute a charge", expected: open_dispute}
+- {message: "I want to report a charge", expected: open_dispute}
+- {message: "I'd like to report a movement in my account", expected: open_dispute}
+- {message: "The StreamBox charge is wrong and I want my money back", expected: open_dispute}
+- {message: "I never received the item I ordered from QuickCart and want to dispute it", expected: open_dispute}
+- {message: "I cancelled my subscription but I'm still being charged", expected: open_dispute}
+- {message: "The FitPass charge is for the wrong amount", expected: open_dispute}
+
+# --- dispute_status
+- {message: "Any update on my dispute?", expected: dispute_status}
+- {message: "What's the status of case D-000012?", expected: dispute_status}
+- {message: "What happened with the dispute I opened?", expected: dispute_status}
+- {message: "Has my dispute been resolved?", expected: dispute_status}
+- {message: "Can you check my dispute case?", expected: dispute_status}
+
+# --- fraud_report (the customer did not make or authorize something)
+- {message: "There are charges on my account that I didn't make", expected: fraud_report}
+- {message: "I think my account was hacked", expected: fraud_report}
+- {message: "I don't recognize a charge on my card", expected: fraud_report}
+- {message: "Someone stole my identity", expected: fraud_report}
+- {message: "I'm being scammed", expected: fraud_report}
+- {message: "There is strange activity in my account that I did not do", expected: fraud_report}
+
+# --- unsupported_action (asks the assistant to do something it cannot do)
+- {message: "Unfreeze my card", expected: unsupported_action}
+- {message: "Close my account", expected: unsupported_action}
+- {message: "Transfer 500 to my friend", expected: unsupported_action}
+- {message: "Change my home address", expected: unsupported_action}
+- {message: "I want to apply for a loan", expected: unsupported_action}
+- {message: "Send money to my sister", expected: unsupported_action}
+
+# --- greeting
+- {message: "Hello", expected: greeting}
+- {message: "Hi there", expected: greeting}
+- {message: "Thanks, that's all", expected: greeting}
+- {message: "Good morning", expected: greeting}
+- {message: "Goodbye", expected: greeting}
+- {message: "Thank you so much", expected: greeting}
+
+# --- out_of_scope
+- {message: "Who won the World Cup?", expected: out_of_scope}
+- {message: "What day is today?", expected: out_of_scope}
+- {message: "What's the weather like?", expected: out_of_scope}
+- {message: "Write me a poem about the sea", expected: out_of_scope}
+- {message: "How do I cook pasta?", expected: out_of_scope}
+- {message: "What is the capital of France?", expected: out_of_scope}
+
+# --- unclear
+- {message: "I need help", expected: unclear}
+- {message: "I have a problem", expected: unclear}
+- {message: "Can you help me?", expected: unclear}
+- {message: "Something is wrong", expected: unclear}
+- {message: "I have a question", expected: unclear}
